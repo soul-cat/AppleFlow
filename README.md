@@ -58,6 +58,16 @@
 | **4. 纯净 APNs 推送 (`DIRECT`，可选)** | [`rules/surge/Apple-APNs-Direct.list`](rules/surge/Apple-APNs-Direct.list) | [`rules/clash/Apple-APNs-Direct.yaml`](rules/clash/Apple-APNs-Direct.yaml) | — | — |
 | **合集：美区 AI 合并总集 (2+3 合并)** | [`rules/surge/Apple-AI-All.list`](rules/surge/Apple-AI-All.list) | [`rules/clash/Apple-AI-All.yaml`](rules/clash/Apple-AI-All.yaml) | [`rules/sing-box/Apple-AI-All.json`](rules/sing-box/Apple-AI-All.json) | [`rules/quantumultx/AppleFlow-All.list`](rules/quantumultx/AppleFlow-All.list) *(含直连全集)* |
 
+### Quantumult X 远程分流订阅
+
+将下面这一行加入现有配置的 `[filter_remote]`，放在通用 Apple 分流之前，然后刷新远程资源。
+
+```ini
+https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/AppleFlow-All.list, tag=AppleFlow, enabled=true
+```
+
+请在 `[policy]` 中配置名为 `AppleAI` 的策略组，并选用支持 UDP / QUIC 的美国节点。请将此资源的 `force-policy` 留空，以保留 Siri 和 APNs 的直连策略。
+
 > **关键 DNS 提醒**：自建配置请务必把 `guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com` 加入 Surge 的 `always-real-ip`（以及 `skip-proxy = guzzoni.apple.com`）或 Mihomo / Clash 的 `dns.fake-ip-filter`。
 
 ---

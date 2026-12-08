@@ -379,15 +379,15 @@ def render_qx_combined_all() -> str:
         "# 1. Siri & Mandarin Call Screening -> DIRECT",
     ]
     for rtype, val, comment in SIRI_DIRECT_RULES:
-        lines.append(f"{qx_map[rtype]},{val},DIRECT // {comment}")
+        lines.extend((f"# {comment}", f"{qx_map[rtype].lower()}, {val}, direct"))
     lines.append("")
     lines.append("# 2. Clean APNs Push -> DIRECT")
     for rtype, val, comment in APNS_DIRECT_RULES:
-        lines.append(f"{qx_map[rtype]},{val},DIRECT // {comment}")
+        lines.extend((f"# {comment}", f"{qx_map[rtype].lower()}, {val}, direct"))
     lines.append("")
     lines.append("# 3. Apple Intelligence PCC & AI Extensions -> AppleAI")
     for rtype, val, comment in APPLE_PCC_RULES + APPLE_AI_EXT_RULES:
-        lines.append(f"{qx_map[rtype]},{val},AppleAI // {comment}")
+        lines.extend((f"# {comment}", f"{qx_map[rtype].lower()}, {val}, AppleAI"))
     return "\n".join(lines) + "\n"
 
 
