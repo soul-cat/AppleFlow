@@ -60,7 +60,18 @@
 
 ### Quantumult X 远程分流订阅
 
-将下面这一行加入现有配置的 `[filter_remote]`，放在通用 Apple 分流之前，然后刷新远程资源。
+选用下面的订阅地址，在「分流 → 资源」中添加，或按示例写入 `[filter_remote]`。将这些规则放在通用 Apple 分流之前，然后刷新远程资源。
+
+| 订阅 | 策略 | Raw 链接 |
+| :--- | :--- | :--- |
+| 中文 Siri | `direct` | [Siri 直连](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Siri-Direct.list) |
+| Apple PCC 与高质量消除 | `AppleAI` | [Apple PCC](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Apple-PCC.list) |
+| AI 扩展与视觉识图 | `AppleAI` | [AI 扩展](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Apple-AI-Ext.list) |
+| APNs 推送 | `direct` | [APNs 直连](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Apple-APNs-Direct.list) |
+| AI 合集（PCC + AI 扩展） | `AppleAI` | [AI 合集](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Apple-AI-All.list) |
+| 全集（Siri + APNs + AI 合集） | `direct` / `AppleAI` | [全集](https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/AppleFlow-All.list) |
+
+按需选择细分订阅，或单独使用全集，避免重复加载。全集的配置示例：
 
 ```ini
 https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/AppleFlow-All.list, tag=AppleFlow, enabled=true

@@ -175,7 +175,7 @@ def render_qx_list(title: str, policy: str, rules: list[tuple[str, str, str]]) -
     ]
     for rtype, val, comment in rules:
         qtype = qx_map[rtype]
-        lines.append(f"{qtype},{val},{policy} // {comment}")
+        lines.extend((f"# {comment}", f"{qtype.lower()}, {val}, {policy}"))
     return "\n".join(lines) + "\n"
 
 
@@ -427,7 +427,8 @@ def expected_outputs() -> dict[Path, str]:
         ROOT / "rules/clash/Apple-APNs-Direct.yaml": render_clash_yaml("Clean APNs & Identity Direct", APNS_DIRECT_RULES),
         ROOT / "rules/clash/Apple-AI-All.yaml": render_clash_yaml("All-in-One Apple Intelligence & Extensions", ai_all_rules),
         # Quantumult X
-        ROOT / "rules/quantumultx/Siri-Direct.list": render_qx_list("Siri Direct", "DIRECT", SIRI_DIRECT_RULES),
+        ROOT / "rules/quantumultx/Apple-APNs-Direct.list": render_qx_list("Apple APNs Direct", "direct", APNS_DIRECT_RULES),
+        ROOT / "rules/quantumultx/Siri-Direct.list": render_qx_list("Siri Direct", "direct", SIRI_DIRECT_RULES),
         ROOT / "rules/quantumultx/Apple-PCC.list": render_qx_list("Apple Intelligence PCC", "AppleAI", APPLE_PCC_RULES),
         ROOT / "rules/quantumultx/Apple-AI-Ext.list": render_qx_list("Siri Extensions & Visual Intelligence", "AppleAI", APPLE_AI_EXT_RULES),
         ROOT / "rules/quantumultx/Apple-AI-All.list": render_qx_list("All-in-One Apple Intelligence & Extensions", "AppleAI", ai_all_rules),

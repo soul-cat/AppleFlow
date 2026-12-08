@@ -1,0 +1,27 @@
+# AppleFlow — Apple APNs Direct (Quantumult X)
+# Homepage: https://kianuni.github.io/AppleFlow/
+
+# Apple ID 设备身份认证直连
+host, identity.apple.com, direct
+# APNs 系统推送通知直连
+host-suffix, push.apple.com, direct
+# Apple Akamai 边缘直连
+host-keyword, apple.com.edgekey.net, direct
+# Apple APNs IPv4 号段
+ip-cidr, 17.249.0.0/16, direct
+# Apple APNs IPv4 号段
+ip-cidr, 17.252.0.0/16, direct
+# Apple APNs IPv4 号段
+ip-cidr, 17.57.144.0/22, direct
+# Apple APNs IPv4 号段
+ip-cidr, 17.188.128.0/18, direct
+# Apple APNs IPv4 号段
+ip-cidr, 17.188.20.0/23, direct
+# Apple APNs IPv6 号段
+ip6-cidr, 2403:300:a42::/48, direct
+# Apple APNs IPv6 号段
+ip6-cidr, 2403:300:a51::/48, direct
+# Apple APNs IPv6 号段
+ip6-cidr, 2620:149:a44::/48, direct
+# Apple APNs IPv6 号段
+ip6-cidr, 2a01:b740:a42::/48, direct
