@@ -21,7 +21,7 @@
 **AppleFlow** provides a lightweight, zero-MitM routing rule architecture verified on iOS / macOS 26–27:
 
 1. **Mandarin Siri & Call Screening Stay on Real-IP `DIRECT`**: Keeps `guzzoni.apple.com`, `*.siri.apple.com`, and `*.smoot.apple.com` out of overseas proxies and Fake-IP (`198.18.0.0/15`), preventing Siri connection errors.
-2. **Complete Apple PCC & Photos High-Quality Clean Up Above Catch-All Apple Rules**: Routes `gspe1-ssl.ls.apple.com`, `issuer.apple.com`, `ropes.apple.com`, `mask*.icloud.com`, `app.apple.com`, and `apple-relay.*` through your low-latency US proxy with UDP 443 (`QUIC`) enabled — preventing `PrivateCloudComputeError Code=32033` caused by `Apple_All` direct leaks or `QUIC-BLOCK`.
+2. **Complete Apple PCC & Photos High-Quality Clean Up Above Catch-All Apple Rules**: Routes `gspe1-ssl.ls.apple.com`, `api-siri-prod.apple.com`, `issuer.apple.com`, `ropes.apple.com`, `mask*.icloud.com`, `app.apple.com`, and `apple-relay.*` through your low-latency US proxy with UDP 443 (`QUIC`) enabled — preventing `PrivateCloudComputeError Code=32033` caused by `Apple_All` direct leaks or `QUIC-BLOCK`.
 3. **Zero MitM**: Certificate pinning in iOS 27.2+ breaks MitM on `gspe1-ssl.ls.apple.com`. AppleFlow uses zero scripts and zero MitM certificates.
 4. **Local Auto-Redacting Config Doctor & Exit Region Probe**: Audit your Surge `.conf` or Mihomo / Clash `.yaml` strictly in local browser memory (with automatic proxy credential & subscription URL redaction), and inspect real connected exit regions across split-routing lanes in the [Web Studio](https://kianuni.github.io/AppleFlow/).
 
@@ -48,7 +48,7 @@
   [1. Erosion-CN] Device Enablement ──▶ [2. AppleFlow] Zero-MitM Routing ──▶ [3. AppleLens] macOS Radar · Probe · Report Lens
 ```
 
-> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://lokeyink.com/)** — 1:1 native iOS 26 feel across 26-key Full Pinyin (with phrase swipe), native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin, plus zero-copy [554k Grammar-Enhanced Frost Pack](https://github.com/Kianuni/lokey-frost-pack) & browser [Pack Studio](https://studio.lokeyink.com/), physically zero-network ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
+> ⌨️ **Everyday Offline Input**: Prefer native iOS restraint without the thin built-in Pinyin dictionary? Try **[Lokey](https://lokeyink.com/)** — 1:1 native iOS 26 feel across 26-key Full Pinyin (with phrase swipe), native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft/Sogou Shuangpin, plus zero-copy [554k Grammar-Enhanced Frost Pack](https://github.com/Kianuni/lokey-frost-pack) & browser [Pack Studio](https://studio.lokeyink.com/), physically zero-network ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit)).
 
 ---
 

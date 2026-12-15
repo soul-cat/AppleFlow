@@ -99,7 +99,7 @@ https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Appl
 
 ## 相册「高质量消除」报错排查清单
 
-1. **检查规则是否完整并已刷新外部资源（修复 `PrivateCloudComputeError Code=32033`）**：确保已引用本项目的 `AppleFlow` 模块或 `Apple-PCC` / `Apple-AI-All` 规则集（完整包含 `issuer.apple.com`、`ropes.apple.com`、`mask*.icloud.com`、`app.apple.com`、`apple-relay.*`、`gspe1-ssl.ls.apple.com` 且排在 `Apple_All` 之前），并在代理客户端点击一次 **「更新外部资源 (Update External Resources)」**。
+1. **检查规则是否完整并已刷新外部资源（修复 `PrivateCloudComputeError Code=32033`）**：确保已引用本项目的 `AppleFlow` 模块或 `Apple-PCC` / `Apple-AI-All` 规则集（完整包含 `api-siri-prod.apple.com`、`issuer.apple.com`、`ropes.apple.com`、`mask*.icloud.com`、`app.apple.com`、`apple-relay.*`、`gspe1-ssl.ls.apple.com` 且排在 `Apple_All` 之前），并在代理客户端点击一次 **「更新外部资源 (Update External Resources)」**。
 2. **确认美区节点已开启 UDP / QUIC 转发**：PCC OHTTP 强依赖 UDP 443 (QUIC)，请确认节点服务端防火墙已放行 UDP 端口，请求日志中无 `QUIC-BLOCK`（`↓ 0 B`）。
 3. **改完规则后重启一次手机，避免连续狂点重试**：此前若因漏分流触发过 `Code=32033` 或 `Code=1009` 退避，`privatecloudcomputed` 会在内存缓存冷却状态——**关机重启一次手机**即可清空本地缓存；若因短时间高频使用触发苹果服务端频率配额，停手等待数小时自动恢复即可。
 4. **关于国行设备在 `iOS 27.3 beta 1` 下的限制**：`27.3 beta 1` 新增了本地硬件机型码非缓存校验（`Eligibility returned no CN region policy on a CH region code device`），发网前即在本地拦截，需保持在 `iOS 27.0 – 27.2.1` 或等待苹果后续测试版调整。
@@ -120,7 +120,7 @@ https://raw.githubusercontent.com/soul-cat/AppleFlow/main/rules/quantumultx/Appl
   [1. Erosion-CN] 设备端底层准入 ──▶ [2. AppleFlow] 零 MitM 精准分流 ──▶ [3. AppleLens] macOS 观测 · 探针 · 报告解读
 ```
 
-> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼（含常用词组一笔滑行）、原生双行九宫格 9 键（多音节连续选拼音与标点连击轮换）与小鹤/自然码/微软双拼，只读 `mmap` 挂载 [55.4 万词白霜 + 万象离线语法包](https://github.com/Kianuni/lokey-frost-pack)（附浏览器[词库合包工坊](https://studio.lokeyink.com/)）久用不闪退，物理级零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit)）。
+> ⌨️ **延伸日常输入**：偏爱原生系统的克制，又嫌自带拼音词库单薄？试试同作者的 **[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼（含常用词组一笔滑行）、原生双行九宫格 9 键（多音节连续选拼音与标点连击轮换）与小鹤/自然码/微软/搜狗双拼，只读 `mmap` 挂载 [55.4 万词白霜 + 万象离线语法包](https://github.com/Kianuni/lokey-frost-pack)（附浏览器[词库合包工坊](https://studio.lokeyink.com/)）久用不闪退，物理级零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit)）。
 
 ---
 

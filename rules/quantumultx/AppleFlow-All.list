@@ -42,6 +42,8 @@ ip6-cidr, 2a01:b740:a42::/48, direct
 # 3. Apple Intelligence PCC & AI Extensions -> AppleAI
 # Apple 智能区域与定位准入校验（iOS 27.2+ 严禁开启 MitM）
 host, gspe1-ssl.ls.apple.com, AppleAI
+# iOS 27+ 在线 Siri AI 云端推理与编排接口
+host, api-siri-prod.apple.com, AppleAI
 # PCC 盲签名令牌签发（inference / waitlist，严禁直连泄漏 CN IP）
 host-suffix, issuer.apple.com, AppleAI
 # PCC ROPES 隐私推理传输网关
